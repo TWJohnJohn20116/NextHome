@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "com.nexthome"
-version = "1.0.0"
+version = "1.0.1"
 description = "NextHome - Dual-Platform Visual Home Plugin for Paper / Folia 1.21.5+ (Java 21)"
 
 java {

@@ -71,9 +71,11 @@ public class TeleportEngine {
 
         final Location finalDestination = destinationLoc;
         int warmupSeconds = plugin.getConfigManager().getWarmupSeconds();
+        boolean bypassWarmup = (warmupSeconds <= 0 || player.isOp() 
+                || player.hasPermission("nexthome.bypass.warmup") 
+                || player.hasPermission("nexthome.admin"));
 
-        // 3. Warmup & Async Teleportation
-        plugin.getWarmupManager().startWarmup(player, warmupSeconds, () -> {
+        Runnable doTeleport = () -> {
             if (!player.isOnline()) {
                 return;
             }
@@ -94,7 +96,7 @@ public class TeleportEngine {
                             } catch (IllegalArgumentException ignored) {}
                         }
 
-                        // Cooldown
+                        // Cooldown (OP bypasses automatically)
                         plugin.getCooldownManager().applyCooldown(player);
 
                         // Message
@@ -106,6 +108,13 @@ public class TeleportEngine {
                     });
                 }
             });
-        });
+        };
+
+        // 3. Warmup or Instant Teleportation
+        if (bypassWarmup) {
+            doTeleport.run();
+        } else {
+            plugin.getWarmupManager().startWarmup(player, warmupSeconds, doTeleport);
+        }
     }
 }
