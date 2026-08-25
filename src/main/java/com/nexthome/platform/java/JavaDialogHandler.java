@@ -81,11 +81,14 @@ public class JavaDialogHandler {
                         .width(160)
                         .build();
 
+                org.bukkit.inventory.ItemStack compassItem = new org.bukkit.inventory.ItemStack(org.bukkit.Material.COMPASS);
                 Component title = plugin.getLocaleManager().getComponentWithoutPrefix(player, MessageKey.GUI_HOME_LIST_TITLE);
                 DialogBase base = DialogBase.builder(title)
                         .canCloseWithEscape(true)
                         .body(List.of(
-                                DialogBody.plainMessage(Component.text("您目前尚未設定任何家園！\n點擊下方按鈕以在當前位置建立家園。", NamedTextColor.GRAY))
+                                DialogBody.item(compassItem)
+                                        .description(DialogBody.plainMessage(Component.text("您目前尚未設定任何家園！\n點擊下方按鈕以在當前位置建立家園。", NamedTextColor.GRAY)))
+                                        .build()
                         ))
                         .build();
 
@@ -149,10 +152,20 @@ public class JavaDialogHandler {
                     .append(Component.text(count + " / " + maxStr, NamedTextColor.GREEN, TextDecoration.BOLD))
                     .append(Component.text(")：", NamedTextColor.GRAY));
 
+            // Player 3D Head Icon
+            org.bukkit.inventory.ItemStack headItem = new org.bukkit.inventory.ItemStack(org.bukkit.Material.PLAYER_HEAD);
+            org.bukkit.inventory.meta.SkullMeta skullMeta = (org.bukkit.inventory.meta.SkullMeta) headItem.getItemMeta();
+            if (skullMeta != null) {
+                skullMeta.setOwningPlayer(player);
+                headItem.setItemMeta(skullMeta);
+            }
+
             DialogBase base = DialogBase.builder(title)
                     .canCloseWithEscape(true)
                     .body(List.of(
-                            DialogBody.plainMessage(bodyText)
+                            DialogBody.item(headItem)
+                                    .description(DialogBody.plainMessage(bodyText))
+                                    .build()
                     ))
                     .build();
 
@@ -238,7 +251,9 @@ public class JavaDialogHandler {
             DialogBase base = DialogBase.builder(title)
                     .canCloseWithEscape(true)
                     .body(List.of(
-                            DialogBody.plainMessage(bodyText)
+                            DialogBody.item(new org.bukkit.inventory.ItemStack(home.getIconMaterial()))
+                                    .description(DialogBody.plainMessage(bodyText))
+                                    .build()
                     ))
                     .build();
 
@@ -288,7 +303,9 @@ public class JavaDialogHandler {
             DialogBase base = DialogBase.builder(title)
                     .canCloseWithEscape(true)
                     .body(List.of(
-                            DialogBody.plainMessage(bodyText)
+                            DialogBody.item(new org.bukkit.inventory.ItemStack(org.bukkit.Material.TNT))
+                                    .description(DialogBody.plainMessage(bodyText))
+                                    .build()
                     ))
                     .build();
 
