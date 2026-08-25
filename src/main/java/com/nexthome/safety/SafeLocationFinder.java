@@ -141,6 +141,34 @@ public class SafeLocationFinder {
         return Optional.ofNullable(bestLocation);
     }
 
+    /**
+     * Asynchronously finds a safe location using Folia region scheduling if needed.
+     *
+     * @param targetLoc target location
+     * @return CompletableFuture containing safe location
+     */
+    public java.util.concurrent.CompletableFuture<Optional<Location>> findSafeLocationAsync(Location targetLoc) {
+        if (targetLoc == null || targetLoc.getWorld() == null) {
+            return java.util.concurrent.CompletableFuture.completedFuture(Optional.empty());
+        }
+
+        java.util.concurrent.CompletableFuture<Optional<Location>> future = new java.util.concurrent.CompletableFuture<>();
+
+        if (plugin.getTaskScheduler().isFolia()) {
+            plugin.getTaskScheduler().runRegion(targetLoc, taskWrapper -> {
+                try {
+                    future.complete(findSafeLocation(targetLoc));
+                } catch (Throwable e) {
+                    future.complete(Optional.of(targetLoc));
+                }
+            });
+        } else {
+            future.complete(findSafeLocation(targetLoc));
+        }
+
+        return future;
+    }
+
     private boolean isSolidGround(Block block) {
         if (block == null) return false;
         Material type = block.getType();

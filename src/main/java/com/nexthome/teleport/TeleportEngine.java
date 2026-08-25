@@ -51,70 +51,84 @@ public class TeleportEngine {
 
         Location destinationLoc = targetLocation.clone();
 
-        // 2. Destination Safety Check
-        if (plugin.getConfigManager().isCheckDestination() && !player.isOp() && !player.hasPermission("nexthome.bypass.safety") && !player.hasPermission("nexthome.admin")) {
-            Optional<Location> safeOpt = plugin.getSafeLocationFinder().findSafeLocation(destinationLoc);
-            if (safeOpt.isEmpty()) {
-                if (plugin.getConfigManager().isPreventUnsafeTeleport()) {
-                    plugin.getLocaleManager().sendMessage(player, MessageKey.UNSAFE_LOCATION_CANCELLED);
-                    SoundEffectUtil.playTeleportCancelled(plugin, player);
+        // 2. Destination Safety Check & Execution
+        boolean bypassSafety = (player.isOp() || player.hasPermission("nexthome.bypass.safety") || player.hasPermission("nexthome.admin"));
+        boolean needSafetyCheck = (plugin.getConfigManager().isCheckDestination() && !bypassSafety);
+
+        java.util.function.Consumer<Location> proceedWithDestination = finalDestination -> {
+            int warmupSeconds = plugin.getConfigManager().getWarmupSeconds();
+            boolean bypassWarmup = (warmupSeconds <= 0 || player.isOp() 
+                    || player.hasPermission("nexthome.bypass.warmup") 
+                    || player.hasPermission("nexthome.admin"));
+
+            Runnable doTeleport = () -> {
+                if (!player.isOnline()) {
                     return;
                 }
+
+                // Cross-region safe Folia async teleport
+                player.teleportAsync(finalDestination).thenAccept(success -> {
+                    if (Boolean.TRUE.equals(success)) {
+                        plugin.getTaskScheduler().runEntity(player, taskWrapper -> {
+                            // Sound effect
+                            SoundEffectUtil.playTeleportSuccess(plugin, player);
+
+                            // Particle effects
+                            if (plugin.getConfigManager().isParticlesEnabled()) {
+                                try {
+                                    Particle particle = Particle.valueOf(plugin.getConfigManager().getTeleportParticle().toUpperCase());
+                                    int count = plugin.getConfigManager().getParticleCount();
+                                    player.getWorld().spawnParticle(particle, player.getLocation().add(0, 1, 0), count, 0.5, 0.8, 0.5, 0.1);
+                                } catch (IllegalArgumentException ignored) {}
+                            }
+
+                            // Cooldown (OP bypasses automatically)
+                            plugin.getCooldownManager().applyCooldown(player);
+
+                            // Message
+                            plugin.getLocaleManager().sendMessage(player, MessageKey.HOME_TELEPORT_SUCCESS, LocaleManager.p("home", home.getName()));
+
+                            if (onFinish != null) {
+                                onFinish.run();
+                            }
+                        });
+                    }
+                });
+            };
+
+            // 3. Warmup or Instant Teleportation
+            if (bypassWarmup) {
+                doTeleport.run();
             } else {
-                Location safeLoc = safeOpt.get();
-                if (!safeLoc.equals(destinationLoc)) {
-                    destinationLoc = safeLoc;
-                    plugin.getLocaleManager().sendMessage(player, MessageKey.UNSAFE_LOCATION_WARNING);
-                }
+                plugin.getWarmupManager().startWarmup(player, warmupSeconds, doTeleport);
             }
-        }
-
-        final Location finalDestination = destinationLoc;
-        int warmupSeconds = plugin.getConfigManager().getWarmupSeconds();
-        boolean bypassWarmup = (warmupSeconds <= 0 || player.isOp() 
-                || player.hasPermission("nexthome.bypass.warmup") 
-                || player.hasPermission("nexthome.admin"));
-
-        Runnable doTeleport = () -> {
-            if (!player.isOnline()) {
-                return;
-            }
-
-            // Cross-region safe Folia async teleport
-            player.teleportAsync(finalDestination).thenAccept(success -> {
-                if (Boolean.TRUE.equals(success)) {
-                    plugin.getTaskScheduler().runEntity(player, taskWrapper -> {
-                        // Sound effect
-                        SoundEffectUtil.playTeleportSuccess(plugin, player);
-
-                        // Particle effects
-                        if (plugin.getConfigManager().isParticlesEnabled()) {
-                            try {
-                                Particle particle = Particle.valueOf(plugin.getConfigManager().getTeleportParticle().toUpperCase());
-                                int count = plugin.getConfigManager().getParticleCount();
-                                player.getWorld().spawnParticle(particle, player.getLocation().add(0, 1, 0), count, 0.5, 0.8, 0.5, 0.1);
-                            } catch (IllegalArgumentException ignored) {}
-                        }
-
-                        // Cooldown (OP bypasses automatically)
-                        plugin.getCooldownManager().applyCooldown(player);
-
-                        // Message
-                        plugin.getLocaleManager().sendMessage(player, MessageKey.HOME_TELEPORT_SUCCESS, LocaleManager.p("home", home.getName()));
-
-                        if (onFinish != null) {
-                            onFinish.run();
-                        }
-                    });
-                }
-            });
         };
 
-        // 3. Warmup or Instant Teleportation
-        if (bypassWarmup) {
-            doTeleport.run();
+        if (needSafetyCheck) {
+            plugin.getSafeLocationFinder().findSafeLocationAsync(destinationLoc).thenAccept(safeOpt -> {
+                plugin.getTaskScheduler().runEntity(player, taskWrapper -> {
+                    if (!player.isOnline()) return;
+
+                    Location finalLoc = destinationLoc;
+                    if (safeOpt.isEmpty()) {
+                        if (plugin.getConfigManager().isPreventUnsafeTeleport()) {
+                            plugin.getLocaleManager().sendMessage(player, MessageKey.UNSAFE_LOCATION_CANCELLED);
+                            SoundEffectUtil.playTeleportCancelled(plugin, player);
+                            return;
+                        }
+                    } else {
+                        Location safeLoc = safeOpt.get();
+                        if (!safeLoc.equals(destinationLoc)) {
+                            finalLoc = safeLoc;
+                            plugin.getLocaleManager().sendMessage(player, MessageKey.UNSAFE_LOCATION_WARNING);
+                        }
+                    }
+
+                    proceedWithDestination.accept(finalLoc);
+                });
+            });
         } else {
-            plugin.getWarmupManager().startWarmup(player, warmupSeconds, doTeleport);
+            proceedWithDestination.accept(destinationLoc);
         }
     }
 }
