@@ -1,0 +1,89 @@
+# NextHome Language File - English (US)
+prefix: "<gradient:#3b82f6:#1d4ed8><b>[NextHome]</b></gradient> <dark_gray>»</dark_gray> "
+
+home-teleporting: "<aqua>Teleporting to home <yellow><home></yellow>...</aqua>"
+home-teleport-success: "<green>Successfully teleported to home <yellow><home></yellow>!</green>"
+home-created: "<green>Successfully created home <yellow><home></yellow>!</green>"
+home-deleted: "<green>Successfully deleted home <yellow><home></yellow>!</green>"
+home-renamed: "<green>Successfully renamed home <yellow><old></yellow> to <yellow><new></yellow>!</green>"
+home-updated: "<green>Successfully updated home <yellow><home></yellow> to your current location!</green>"
+home-icon-changed: "<green>Successfully changed home <yellow><home></yellow> icon to <yellow><icon></yellow>!</green>"
+
+home-not-found: "<red>Home <yellow><home></yellow> does not exist!</red>"
+home-already-exists: "<red>You already have a home named <yellow><home></yellow>!</red>"
+home-limit-reached: "<red>You have reached your home limit (<yellow><max></yellow>), cannot create more homes!</red>"
+home-invalid-name: "<red>Invalid home name (alphanumeric, chinese characters and underscores only, 1-24 chars)!</red>"
+home-invalid-world: "<red>The world <yellow><world></yellow> for this home is not loaded or does not exist!</red>"
+no-homes-set: "<yellow>You don't have any homes set yet! Use <gold>/sethome [name]</gold> to create one.</yellow>"
+
+cooldown-active: "<red>Teleport on cooldown! Please wait <yellow><seconds></yellow>s before trying again.</red>"
+warmup-countdown: "<aqua>Teleporting home in <yellow><seconds></yellow>s! Do not move or take damage!</aqua>"
+warmup-actionbar: "<aqua>Home Teleport Countdown: <yellow><seconds></yellow>s... (Do not move)</aqua>"
+warmup-restarted-move: "<yellow>Movement detected! Teleport countdown restarted (<gold><seconds></gold>s)! Stay still...</yellow>"
+warmup-cancelled-move: "<red>Teleport cancelled: movement detected during warmup!</red>"
+warmup-cancelled-damage: "<red>Teleport cancelled: you took damage during warmup!</red>"
+
+unsafe-location-warning: "<yellow>Destination might be unsafe! Adjusted landing position to a nearby safe spot.</yellow>"
+unsafe-location-cancelled: "<red>Destination is extremely hazardous (lava/void/suffocation)! Teleport cancelled for safety.</red>"
+
+reload-success: "<green>NextHome configuration and language files reloaded successfully!</green>"
+no-permission: "<red>You do not have permission to execute this command!</red>"
+only-player: "<red>This command can only be executed by in-game players!</red>"
+player-offline: "<red>Player <yellow><player></yellow> is offline or does not exist!</red>"
+
+chat-input-rename-prompt: "<yellow>Enter new name for home <gold><home></gold> in chat (type <red>cancel</red> to cancel):</yellow>"
+chat-input-create-prompt: "<yellow>Enter name for new home in chat (default: <gold><default></gold>, type <red>cancel</red> to cancel):</yellow>"
+chat-input-cancelled: "<gray>Home naming operation cancelled.</gray>"
+chat-input-timeout: "<red>Input timed out. Operation cancelled automatically.</red>"
+
+admin-home-deleted: "<green>Successfully deleted home <yellow><home></yellow> for player <yellow><player></yellow>!</green>"
+admin-player-no-homes: "<yellow>Player <player> does not have any homes set.</yellow>"
+
+# Java GUI
+gui-home-list-title: "<dark_gray>My Homes (Click to teleport)</dark_gray>"
+gui-home-manage-title: "<dark_gray>Manage Home: <gold><home></gold></dark_gray>"
+gui-icon-picker-title: "<dark_gray>Change Icon: <gold><home></gold></dark_gray>"
+gui-confirm-delete-title: "<dark_red>Delete Home: <gold><home></gold></dark_red>"
+
+gui-previous-page: "<yellow>« Previous Page</yellow>"
+gui-next-page: "<yellow>Next Page »</yellow>"
+gui-close: "<red>✕ Close Menu</red>"
+gui-back: "<gray>« Back</gray>"
+gui-quick-create: "<green><b>+ Click to create new home here</b></green>"
+
+gui-manage-teleport: "<green><b>⚡ Teleport to this home</b></green>"
+gui-manage-rename: "<yellow><b>✎ Rename Home</b></yellow>"
+gui-manage-change-icon: "<aqua><b>✦ Change Icon</b></aqua>"
+gui-manage-overwrite: "<gold><b>📍 Overwrite to current location</b></gold>"
+gui-manage-delete: "<red><b>🗑 Delete this home</b></red>"
+
+gui-confirm-delete-confirm: "<red><b>✔ Confirm Delete</b></red>"
+gui-confirm-delete-cancel: "<green><b>✖ Cancel</b></green>"
+gui-icon-picker-hint: "<yellow>Click any preset icon above or click any item in your inventory to set as icon!</yellow>"
+
+# Bedrock Forms
+bedrock-homes-title: "§lMy Homes"
+bedrock-homes-content: "Select a home to visit or manage:\nHomes: §e<count>§r / §a<max>§r"
+bedrock-btn-add-new: "§a§l+ Add New Home§r\n§8Create at current location"
+bedrock-actions-title: "§lManage Home: <home>"
+bedrock-actions-content: "Name: §e<home>§r\nWorld: §f<world>§r\nCoords: §f<x>, <y>, <z>§r\nCreated: §8<created>§r\n\nSelect an action:"
+bedrock-btn-teleport: "§a⚡ Teleport Now"
+bedrock-btn-rename: "§e✎ Rename"
+bedrock-btn-change-icon: "§b✦ Change Icon"
+bedrock-btn-overwrite: "§6📍 Overwrite Location"
+bedrock-btn-delete: "§c🗑 Delete Home"
+
+bedrock-sethome-title: "§lCreate New Home"
+bedrock-sethome-input-label: "Enter home name:"
+bedrock-sethome-input-placeholder: "e.g. home1"
+
+bedrock-rename-title: "§lRename Home"
+bedrock-rename-input-label: "Enter new home name:"
+
+bedrock-delete-modal-title: "§l§cDelete Home Confirmation"
+bedrock-delete-modal-content: "Are you sure you want to delete home §e<home>§r?\n§cThis action cannot be undone!"
+bedrock-delete-modal-btn-yes: "§c✔ Confirm Delete"
+bedrock-delete-modal-btn-no: "§a✖ Cancel"
+
+bedrock-icon-title: "§lSelect Home Icon"
+bedrock-icon-content: "Select an icon to represent this home:"

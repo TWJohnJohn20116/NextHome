@@ -1,0 +1,66 @@
+# ==============================================================================
+#  NextHome - Next-generation Dual-Platform Visual Home Plugin
+#  Designed for Paper & Folia 1.21.5+ (Java 21)
+# ==============================================================================
+
+general:
+  # 語言設定 (Language setting)
+  # "auto" : 自動匹配客戶端語系 (Auto-detect player client locale)
+  # "zh_TW" : 繁體中文 (Traditional Chinese)
+  # "zh_CN" : 簡體中文 (Simplified Chinese)
+  # "en_US" : 英文 (English)
+  language: "auto"
+  default-language: "zh_TW"
+
+homes:
+  # 預設玩家可設定的最大家園數量 (Default maximum homes per player)
+  # 設定為 0 代表無限制 (0 = Unlimited)
+  # 可透過 LuckPerms 或權限節點 nexthome.max.<數量> 自訂 (支援 nexthome.max.0, nexthome.max.5, nexthome.max.unlimited 等)
+  default-max-homes: 3
+
+  # 在 Paper/Folia 26.2+ 上是否優先使用原生的客戶端 Dialog 視窗 (若為 false 則使用箱子 GUI)
+  prefer-native-dialog: true
+
+  # 當玩家只有 1 個家園時，執行 /home 是否仍開啟介面 (若為 false 則直接傳送)
+  open-gui-on-single-home: true
+
+  # 預設家園圖標 (Default icon material)
+  default-icon: "RED_BED"
+
+teleport:
+  # 傳送等待倒數時間 (秒) (Teleport warmup in seconds, 0 = instant)
+  warmup-seconds: 3
+
+  # 傳送冷卻時間 (秒) (Teleport cooldown in seconds, 0 = none)
+  cooldown-seconds: 5
+
+  # 移動是否取消傳送倒數 (Cancel warmup if player moves)
+  cancel-on-move: true
+
+  # 若為 true，移動時將重置倒數計時而非直接取消 (Restart warmup countdown on move)
+  restart-warmup-on-move: false
+
+  # 移動判定閾值 (方塊數) (Movement sensitivity threshold)
+  move-threshold: 0.5
+
+  # 受到傷害是否取消傳送倒數 (Cancel warmup if player takes damage)
+  cancel-on-damage: true
+
+safety:
+  # 是否開啟安全著陸判定 (Validate destination safety before teleporting)
+  check-destination: true
+
+  # 若目標位置危險且無鄰近安全著陸點，是否完全阻止傳送 (Prevent teleport if unsafe)
+  prevent-unsafe-teleport: true
+
+  # 搜尋鄰近安全著陸點的最大半徑 (方塊數) (Search radius for safe location finder)
+  max-search-radius: 3
+
+effects:
+  particles:
+    enabled: true
+    warmup: "PORTAL"
+    teleport: "PORTAL"
+    count: 30
+  sounds:
+    enabled: true

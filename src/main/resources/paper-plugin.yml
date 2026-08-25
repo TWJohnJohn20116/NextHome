@@ -1,0 +1,51 @@
+name: NextHome
+version: "${version}"
+main: com.nexthome.NextHome
+api-version: "1.21"
+description: "${description}"
+authors:
+  - NextHome Team
+folia-supported: true
+
+dependencies:
+  server:
+    floodgate:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    Floodgate:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    Geyser-Spigot:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    geyser:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    LuckPerms:
+      load: BEFORE
+      required: false
+      join-classpath: true
+
+permissions:
+  nexthome.use:
+    description: "Allows using /home, /sethome, /delhome, /homes"
+    default: true
+  nexthome.admin:
+    description: "Allows reloading plugin and admin management features"
+    default: op
+  nexthome.bypass.warmup:
+    description: "Bypasses teleport warmup delay"
+    default: op
+  nexthome.bypass.cooldown:
+    description: "Bypasses teleport cooldown"
+    default: op
+  nexthome.bypass.safety:
+    description: "Allows teleporting to unsafe locations"
+    default: op
+  nexthome.bypass.limit:
+    description: "Allows unlimited homes"
+    default: op

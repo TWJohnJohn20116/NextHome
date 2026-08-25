@@ -1,0 +1,33 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# IDE & Editor
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.vscode/
+bin/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test servers & databases
+test-server-*/
+test-server-26.2/
+test-server-folia-26.2/
+*.db
+*.db-shm
+*.db-wal
+cache/
+logs/
+run/
+*.log

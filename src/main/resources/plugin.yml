@@ -1,0 +1,54 @@
+name: NextHome
+version: "${version}"
+main: com.nexthome.NextHome
+api-version: "1.21"
+description: "${description}"
+author: NextHome Team
+folia-supported: true
+softdepend: [floodgate, Floodgate, Geyser-Spigot, Geyser, LuckPerms]
+
+commands:
+  home:
+    description: "Open home GUI or teleport to home"
+    usage: "/home [name]"
+    permission: nexthome.use
+  sethome:
+    description: "Create a home at current location"
+    usage: "/sethome [name]"
+    aliases: [createhome]
+    permission: nexthome.use
+  delhome:
+    description: "Delete a home"
+    usage: "/delhome [name]"
+    aliases: [deletehome, rmhome]
+    permission: nexthome.use
+  homes:
+    description: "List player homes or open GUI"
+    usage: "/homes"
+    aliases: [homelist]
+    permission: nexthome.use
+  nexthome:
+    description: "NextHome administrative management"
+    usage: "/nexthome [reload|list|delete|tp]"
+    aliases: [nhome]
+    permission: nexthome.admin
+
+permissions:
+  nexthome.use:
+    description: "Allows using /home, /sethome, /delhome, /homes"
+    default: true
+  nexthome.admin:
+    description: "Allows reloading plugin and admin management features"
+    default: op
+  nexthome.bypass.warmup:
+    description: "Bypasses teleport warmup delay"
+    default: op
+  nexthome.bypass.cooldown:
+    description: "Bypasses teleport cooldown"
+    default: op
+  nexthome.bypass.safety:
+    description: "Allows teleporting to unsafe locations"
+    default: op
+  nexthome.bypass.limit:
+    description: "Allows unlimited homes"
+    default: op

@@ -1,0 +1,89 @@
+# NextHome 语言文件 - 简体中文 (Simplified Chinese)
+prefix: "<gradient:#3b82f6:#1d4ed8><b>[NextHome]</b></gradient> <dark_gray>»</dark_gray> "
+
+home-teleporting: "<aqua>正在传送至家园 <yellow><home></yellow>...</aqua>"
+home-teleport-success: "<green>已成功传送至家园 <yellow><home></yellow>！</green>"
+home-created: "<green>已成功设定家园 <yellow><home></yellow>！</green>"
+home-deleted: "<green>已成功删除家园 <yellow><home></yellow>！</green>"
+home-renamed: "<green>已成功将家园 <yellow><old></yellow> 重命名为 <yellow><new></yellow>！</green>"
+home-updated: "<green>已成功将家园 <yellow><home></yellow> 的坐标更新为当前位置！</green>"
+home-icon-changed: "<green>已成功将家园 <yellow><home></yellow> 的图标更换为 <yellow><icon></yellow>！</green>"
+
+home-not-found: "<red>找不到名为 <yellow><home></yellow> 的家园！</red>"
+home-already-exists: "<red>您已经有名为 <yellow><home></yellow> 的家园了！</red>"
+home-limit-reached: "<red>您已达到家园上限 (<yellow><max></yellow> 个)，无法设定更多家园！</red>"
+home-invalid-name: "<red>家园名称格式不正确 (仅限 1-24 字符的英数字、中文与下划线)！</red>"
+home-invalid-world: "<red>家园所在的世界 <yellow><world></yellow> 尚未加载或不存在！</red>"
+no-homes-set: "<yellow>您目前尚未设定任何家园！请使用 <gold>/sethome [名称]</gold> 建立家园。</yellow>"
+
+cooldown-active: "<red>传送冷却中！请等待 <yellow><seconds></yellow> 秒后再试。</red>"
+warmup-countdown: "<aqua>即将在此 <yellow><seconds></yellow> 秒后传送回家，请勿移动或受到伤害！</aqua>"
+warmup-actionbar: "<aqua>家园传送倒计时: <yellow><seconds></yellow> 秒... (请勿移动)</aqua>"
+warmup-restarted-move: "<yellow>检测到移动，传送倒计时已重置 (<gold><seconds></gold> 秒)！请保持静止...</yellow>"
+warmup-cancelled-move: "<red>传送已取消：检测到您在等待期间移动了！</red>"
+warmup-cancelled-damage: "<red>传送已取消：检测到您在等待期间受到了伤害！</red>"
+
+unsafe-location-warning: "<yellow>目标位置可能不安全，已自动微调至邻近安全落脚点！</yellow>"
+unsafe-location-cancelled: "<red>目标位置极度危险 (岩浆/虚空/窒息方块)，已取消传送以确保安全！</red>"
+
+reload-success: "<green>NextHome 配置文件与语言文件已成功重新加载！</green>"
+no-permission: "<red>您没有权限执行此命令！</red>"
+only-player: "<red>此命令仅限游戏内玩家执行！</red>"
+player-offline: "<red>玩家 <yellow><player></yellow> 不在线或不存在！</red>"
+
+chat-input-rename-prompt: "<yellow>请在聊天栏输入家园 <gold><home></gold> 的新名称 (输入 <red>cancel</red> 取消)：</yellow>"
+chat-input-create-prompt: "<yellow>请在聊天栏输入新家园的名称 (默认: <gold><default></gold>，输入 <red>cancel</red> 取消)：</yellow>"
+chat-input-cancelled: "<gray>已取消家园命名操作。</gray>"
+chat-input-timeout: "<red>输入超时，已自动取消操作。</red>"
+
+admin-home-deleted: "<green>已成功删除玩家 <yellow><player></yellow> 的家园 <yellow><home></yellow>！</green>"
+admin-player-no-homes: "<yellow>玩家 <player> 尚未设定任何家园。</yellow>"
+
+# Java GUI
+gui-home-list-title: "<dark_gray>我的家园列表 (点击传送)</dark_gray>"
+gui-home-manage-title: "<dark_gray>家园管理: <gold><home></gold></dark_gray>"
+gui-icon-picker-title: "<dark_gray>更换图标: <gold><home></gold></dark_gray>"
+gui-confirm-delete-title: "<dark_red>确认删除: <gold><home></gold></dark_red>"
+
+gui-previous-page: "<yellow>« 上一页</yellow>"
+gui-next-page: "<yellow>下一页 »</yellow>"
+gui-close: "<red>✕ 关闭界面</red>"
+gui-back: "<gray>« 返回上一层</gray>"
+gui-quick-create: "<green><b>+ 点击在此处新增家园</b></green>"
+
+gui-manage-teleport: "<green><b>⚡ 立即传送至此家园</b></green>"
+gui-manage-rename: "<yellow><b>✎ 重命名家园</b></yellow>"
+gui-manage-change-icon: "<aqua><b>✦ 更换家园图标</b></aqua>"
+gui-manage-overwrite: "<gold><b>📍 覆盖为当前坐标</b></gold>"
+gui-manage-delete: "<red><b>🗑 删除此家园</b></red>"
+
+gui-confirm-delete-confirm: "<red><b>✔ 确认删除</b></red>"
+gui-confirm-delete-cancel: "<green><b>✖ 取消返回</b></green>"
+gui-icon-picker-hint: "<yellow>点击上方预设图标或点击您背包中的任意物品以更换图标！</yellow>"
+
+# Bedrock Forms
+bedrock-homes-title: "§l我的家园列表"
+bedrock-homes-content: "请选择要前往或管理的家园：\n家园数量: §e<count>§r / §a<max>§r"
+bedrock-btn-add-new: "§a§l+ 新增家园§r\n§8点击在当前位置建立"
+bedrock-actions-title: "§l家园管理: <home>"
+bedrock-actions-content: "家园名称: §e<home>§r\n世界: §f<world>§r\n坐标: §f<x>, <y>, <z>§r\n创建时间: §8<created>§r\n\n请选择操作："
+bedrock-btn-teleport: "§a⚡ 立即传送"
+bedrock-btn-rename: "§e✎ 重命名"
+bedrock-btn-change-icon: "§b✦ 更换图标"
+bedrock-btn-overwrite: "§6📍 覆盖为当前坐标"
+bedrock-btn-delete: "§c🗑 删除家园"
+
+bedrock-sethome-title: "§l建立新家园"
+bedrock-sethome-input-label: "请输入家园名称："
+bedrock-sethome-input-placeholder: "例如: home1"
+
+bedrock-rename-title: "§l重命名家园"
+bedrock-rename-input-label: "请输入新的家园名称："
+
+bedrock-delete-modal-title: "§l§c删除家园确认"
+bedrock-delete-modal-content: "您确定要删除家园 §e<home>§r 吗？\n§c此操作无法恢复！"
+bedrock-delete-modal-btn-yes: "§c✔ 确认删除"
+bedrock-delete-modal-btn-no: "§a✖ 取消返回"
+
+bedrock-icon-title: "§l选择家园图标"
+bedrock-icon-content: "请点击以下图标作为此家园的代表："
